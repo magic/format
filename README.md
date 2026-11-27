@@ -183,6 +183,10 @@ f | xargs -r cat
 
 #### Changelog
 
+##### 0.0.83
+
+- update dependencies
+
 ##### 0.0.82
 
 - format now sorts imports
