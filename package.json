@@ -56,7 +56,7 @@
     "@magic/fs": "0.0.41",
     "@magic/log": "0.1.26",
     "@magic/types": "0.1.42",
-    "oxfmt": "0.79.0"
+    "oxfmt": "0.80.0"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -64,10 +64,10 @@
     "@magic-modules/no-spy": "0.0.9",
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
-    "@magic/core": "0.0.161",
+    "@magic/core": "0.0.164",
     "@magic/lint": "0.0.6",
-    "@magic/test": "0.3.59",
-    "@types/node": "26.6.6",
+    "@magic/test": "0.3.62",
+    "@types/node": "26.6.11",
     "typescript": "npm:@typescript/typescript6"
   },
   "engines": {
@@ -76,6 +76,6 @@
   "engineStrict": true,
   "allowScripts": {
     "canvas@3.2.3": true,
-    "@swc/core@1.15.47": true
+    "@swc/core@1.16.22": true
   }
 }
