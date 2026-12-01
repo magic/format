@@ -211,6 +211,11 @@ f | xargs -r cat
 
 #### Changelog
 
+##### 0.0.85
+
+- actually export generated types
+- update @magic/lint
+
 ##### 0.0.84
 
 - add formatString
