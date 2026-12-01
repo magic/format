@@ -51,6 +51,7 @@ pin to 0.0.75 until you have reviewed the formatting diff.
   - [configuration](#usage-config)
   - [languages](#usage-languages)
   - [javascript api](#usage-js)
+  - [formatString api](#usage-formatstring)
   - [exit codes](#usage-exit-codes)
 
 #### <a name="install"></a>getting started
@@ -115,7 +116,7 @@ f -v               - echo the oxfmt command and its output
 
 ##### <a name="usage-config"></a>configuration
 
-@magic/format ships a shared oxfmt config (src/oxfmt.json) that all consumers
+@magic/format ships a shared oxfmt config (`src/oxfmt.config.js`) that all consumers
 inherit by default, so you do not have to declare formatting rules yourself.
 
 a project own oxfmt config (.oxfmtrc.json or .oxfmtrc.jsonc) takes precedence
@@ -165,9 +166,36 @@ f honours .gitignore and .prettierignore out of the box.
 ```js
 import { format } from '@magic/format'
 
-// format files (js and json by default), returns the changed file paths
+// format files, returns the changed file paths
+// include: paths to include (default: cwd)
+// exclude: paths to exclude (default: [])
+// fileTypes: only format these file extensions (default: all oxfmt supported types)
+// write: overwrite files in place (default: false)
+// config: path to custom oxfmt config file
+// silent: suppress "no changes needed" message
+// verbose: echo the oxfmt command and its output
 const changed = await format({ fileTypes: ['js', 'json'] })
 ```
+
+##### <a name="usage-formatstring"></a>formatString api
+
+formats a source string with oxfmt, resolving configs the same way as the CLI.
+
+```js
+import { formatString } from '@magic/format'
+
+// format a string with default config
+const result = await formatString('const a = 1;')
+
+// format with custom filename and config
+const result = await formatString('const a = 1;', {
+  fileName: 'script.ts',
+  config: 'my-config.json',
+})
+```
+
+returns `{ code: string, errors: unknown[] }`. `code` is the formatted
+source. `errors` contains any parse/format errors.
 
 ##### <a name="usage-exit-codes"></a>exit codes
 
@@ -226,7 +254,7 @@ f | xargs -r cat
 - the cli now runs the oxfmt binary as a child process,
   inheriting its file discovery, gitignore and prettierignore handling,
   glob support and threaded parallelism
-- ship a shared oxfmt config (src/oxfmt.json) that all consumers inherit by default.
+- ship a shared oxfmt config (`src/oxfmt.config.js`) that all consumers inherit by default.
   a project own .oxfmtrc.json or .oxfmtrc.jsonc (or f --config) overrides it.
 - f now formats all oxfmt supported file types by default
 - f accepts positional paths (f src test)
