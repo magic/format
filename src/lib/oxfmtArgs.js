@@ -13,10 +13,14 @@ export const buildOxfmtArgs = ({ args = {}, paths = [], configFile } = {}) => {
   }
 
   if (args.fileTypes && args.fileTypes.length) {
-    oxfmtArgs.push(`**/*.{${args.fileTypes.join(',')}}`)
+    const globPattern = `**/*.{${args.fileTypes.join(',')}}`
+    oxfmtArgs.push(globPattern)
+    for (const path of paths) {
+      oxfmtArgs.push(`${path}/${globPattern}`)
+    }
+  } else {
+    oxfmtArgs.push(...paths)
   }
-
-  oxfmtArgs.push(...paths)
 
   if (args.exclude) {
     const excludes = is.array(args.exclude) ? args.exclude : [args.exclude]
