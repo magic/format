@@ -29,9 +29,18 @@
   "type": "module",
   "main": "src/index.js",
   "exports": {
-    ".": "./src/index.js",
-    "./bin": "./src/bin.js",
-    "./config": "./src/oxfmt.config.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./bin": {
+      "types": "./types/bin.d.ts",
+      "import": "./src/bin.js"
+    },
+    "./config": {
+      "types": "./types/oxfmt.config.d.ts",
+      "import": "./src/oxfmt.config.js"
+    },
     "./types": "./types/"
   },
   "scripts": {
