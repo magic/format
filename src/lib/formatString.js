@@ -1,9 +1,9 @@
 import fs from '@magic/fs'
+import log from '@magic/log'
 
 import { format } from 'oxfmt'
 import { sharedConfigPath } from '../constants.js'
 import { default as sharedConfig } from '../oxfmt.config.js'
-import { readUserConfig } from './readUserConfig.js'
 import { resolveConfig } from './resolveConfig.js'
 
 /**
@@ -16,6 +16,10 @@ import { resolveConfig } from './resolveConfig.js'
  *
  * Returns `{ code: string, errors: OxcError[] }`. `code` is the formatted
  * source. `errors` contains any parse/format errors.
+ *
+ * oxfmt's programmatic api has no config file loader, so a config we cannot
+ * read here (e.g. a typescript config) is not applied - it is reported with a
+ * warning and the source is formatted with oxfmt's defaults.
  *
  * @param {string} sourceText - source code to format
  * @param {Record<string, any>} [options] - oxfmt format options, plus:
@@ -33,6 +37,7 @@ export const formatString = async (sourceText, options = {}) => {
   )
 
   try {
+    /** @type {Record<string, any>|undefined} */
     let config
 
     if (temp) {
@@ -40,11 +45,12 @@ export const formatString = async (sourceText, options = {}) => {
     } else if (resolvedConfigFile === sharedConfigPath) {
       config = sharedConfig
     } else {
-      const userConfig = await readUserConfig(resolvedConfigFile)
-
-      if (userConfig) {
-        config = { ...sharedConfig, ...userConfig }
-      }
+      // resolveConfig only returns a file it could not parse, so the
+      // config cannot be applied here - say so instead of failing silently
+      log.warn(
+        'FORMAT_WARN',
+        `config ${resolvedConfigFile} could not be read, formatting with oxfmt defaults`,
+      )
     }
 
     return await format(fileName, sourceText, {
