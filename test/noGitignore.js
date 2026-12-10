@@ -1,11 +1,13 @@
 import { execSync } from 'node:child_process'
 import crypto from 'node:crypto'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import fs from '@magic/fs'
 
 // Use /tmp for testing - it has no gitignore
 const testDir = '/tmp'
+const srcIndex = pathToFileURL(path.join(process.cwd(), 'src', 'index.js')).href
 const testFileContent = 'const a=1;const b=2;'
 
 /**
@@ -41,7 +43,7 @@ const runFormatInDir = (dir, args = {}) => {
       .join(',\n')
 
     const code = `
-import { format } from '/home/j/dev/magic/util/format/src/index.js';
+import { format } from '${srcIndex}';
 const result = await format({
   include: '${dir}',
   fileTypes: ['js'],
