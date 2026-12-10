@@ -1,3 +1,4 @@
+import os from 'node:os'
 import path from 'node:path'
 
 import fs from '@magic/fs'
@@ -112,8 +113,9 @@ export default [
   },
   {
     fn: () => {
-      const args = buildOxfmtArgs({ paths: ['src'], configFile: '/tmp/c.json' })
-      return args.includes('-c') && args[args.indexOf('-c') + 1] === '/tmp/c.json'
+      const configFile = path.join(os.tmpdir(), 'c.json')
+      const args = buildOxfmtArgs({ paths: ['src'], configFile })
+      return args.includes('-c') && args[args.indexOf('-c') + 1] === configFile
     },
     expect: true,
     info: 'buildOxfmtArgs passes the config file',
