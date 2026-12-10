@@ -1,20 +1,33 @@
 import { execSync } from 'node:child_process'
-import path from 'path'
+import crypto from 'node:crypto'
+import path from 'node:path'
 
 import fs from '@magic/fs'
 
 // Use /tmp for testing - it has no gitignore
-const testDir = '/tmp/.magic-format-test-no-gitignore'
-const testFile = path.join(testDir, 'test.js')
+const testDir = '/tmp'
 const testFileContent = 'const a=1;const b=2;'
 
-const createMockFile = async () => {
-  await fs.mkdir(testDir, { recursive: true })
-  await fs.writeFile(testFile, testFileContent)
-}
+/**
+ * Runs a test against a fresh fixture dir - unique per test, so parallel
+ * tests never remove each other's files - and always removes it again,
+ * even when the test fails.
+ * @param {(dir: string) => Promise<any>} fn
+ * @returns {Promise<any>}
+ */
+const withFixture = async fn => {
+  const unique = crypto.randomBytes(4).toString('hex')
+  const dir = path.join(testDir, `.magic-format-test-no-gitignore-${unique}`)
+  const testFile = path.join(dir, 'test.js')
 
-const cleanMockFile = async () => {
-  await fs.rm(testDir, { recursive: true, force: true })
+  await fs.mkdir(dir, { recursive: true })
+  await fs.writeFile(testFile, testFileContent)
+
+  try {
+    return await fn(dir)
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true })
+  }
 }
 
 /**
@@ -54,22 +67,12 @@ console.log(JSON.stringify({ isArray: Array.isArray(result) }));
 
 export default [
   {
-    fn: async () => {
-      await createMockFile()
-      const result = runFormatInDir(testDir)
-      await cleanMockFile()
-      return result
-    },
+    fn: () => withFixture(dir => runFormatInDir(dir)),
     expect: true,
     info: 'format uses default exclude when no gitignore exists',
   },
   {
-    fn: async () => {
-      await createMockFile()
-      const result = runFormatInDir(testDir, { exclude: ['custom-exclude'] })
-      await cleanMockFile()
-      return result
-    },
+    fn: () => withFixture(dir => runFormatInDir(dir, { exclude: ['custom-exclude'] })),
     expect: true,
     info: 'format merges exclude with default when no gitignore',
   },
