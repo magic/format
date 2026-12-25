@@ -65,7 +65,7 @@
     "@magic/fs": "0.0.42",
     "@magic/log": "0.1.27",
     "@magic/types": "0.1.43",
-    "oxfmt": "0.83.0"
+    "oxfmt": "0.84.0"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -74,8 +74,8 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.166",
-    "@magic/lint": "0.0.9",
-    "@magic/test": "0.3.67",
+    "@magic/lint": "0.0.11",
+    "@magic/test": "0.3.72",
     "@types/node": "26.6.12",
     "typescript": "npm:@typescript/typescript6"
   },
