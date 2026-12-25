@@ -211,6 +211,10 @@ f | xargs -r cat
 
 #### Changelog
 
+##### 0.0.87
+
+- update dependencies
+
 ##### 0.0.86
 
 - update dependencies
