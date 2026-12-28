@@ -61,11 +61,11 @@
     "check": "npm run tsc && npm run tsc:test && npm run lint"
   },
   "dependencies": {
-    "@magic/cli": "0.0.57",
-    "@magic/fs": "0.0.42",
-    "@magic/log": "0.1.27",
-    "@magic/types": "0.1.43",
-    "oxfmt": "0.84.0"
+    "@magic/cli": "0.0.58",
+    "@magic/fs": "0.0.43",
+    "@magic/log": "0.1.28",
+    "@magic/types": "0.1.45",
+    "oxfmt": "0.85.0"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -74,10 +74,10 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.166",
-    "@magic/lint": "0.0.11",
-    "@magic/test": "0.3.72",
+    "@magic/lint": "0.0.12",
+    "@magic/test": "0.3.77",
     "@types/node": "26.6.12",
-    "typescript": "npm:@typescript/typescript6"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=14.15.4"
