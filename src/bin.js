@@ -68,11 +68,12 @@ export const run = async () => {
       ['--config', '--conf', '-c'],
       ['--silent', '-s'],
       ['--verbose', '-v'],
+      ['--error-on-change', '--error', '-E'],
     ],
     default: {
       '--exclude': ['.nyc_output'],
     },
-    single: ['--config', '--silent', '--verbose'],
+    single: ['--config', '--silent', '--verbose', '--error-on-change'],
     help: {
       name: '@magic/format',
       header: 'format code using oxfmt',
@@ -84,10 +85,13 @@ export const run = async () => {
         '--exclude': 'paths to exclude.',
         '--silent': 'only log changes',
         '--verbose': 'echo the oxfmt command and its output',
+        '--error-on-change':
+          'exit with a non-zero code when files needed formatting, also with --write',
       },
       example: `
 f [paths]          - list files that need formatting
 f -w [paths]       - format files in place
+f -w --error-on-change [paths] - format in place, but exit 1 if anything changed
 f --exclude docs   - exclude the docs directory
 `.trim(),
     },
@@ -151,6 +155,8 @@ f --exclude docs   - exclude the docs directory
       } else if (write.code !== 0 && write.stderr.trim()) {
         log.error('FORMAT_ERROR', 'oxfmt failed:', write.stderr.trim())
         exitCode = write.code
+      } else if (args.errorOnChange) {
+        exitCode = 1
       } else {
         exitCode = 0
       }

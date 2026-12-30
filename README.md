@@ -112,6 +112,9 @@ f -f <types>       - only format the given file types (e.g. -f js,json)
 f -c <config>      - use the given oxfmt config file
 f -s               - suppress the "no changes needed" message
 f -v               - echo the oxfmt command and its output
+f --error-on-change - exit with a non-zero code when files needed formatting,
+                     even with -w (files are still written).
+                     aliases: --error, -E
 ```
 
 ##### <a name="usage-config"></a>configuration
@@ -200,7 +203,7 @@ source. `errors` contains any parse/format errors.
 ##### <a name="usage-exit-codes"></a>exit codes
 
 - 0: everything is formatted
-- 1: unformatted files were found (check mode)
+- 1: unformatted files were found (check mode, or write mode with --error-on-change)
 - 2: oxfmt reported parse errors
 
 the affected files are printed to stdout, so f can be piped:
@@ -210,6 +213,10 @@ f | xargs -r cat
 ```
 
 #### Changelog
+
+##### 0.0.90
+
+- add --error-on-change flag (aliases --error, -E) to exit non-zero when files needed formatting
 
 ##### 0.0.89
 

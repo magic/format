@@ -215,6 +215,58 @@ export default [
   },
   {
     fn: async () => {
+      const { code } = await runCli(
+        ['node', 'bin.js', 'f', '-w', '--error-on-change'],
+        'check=list,write=clean',
+      )
+      return code === 1
+    },
+    expect: true,
+    info: 'run -w --error-on-change exits 1 after writing changed files',
+  },
+  {
+    fn: async () => {
+      const { code } = await runCli(
+        ['node', 'bin.js', 'f', '-w', '--error'],
+        'check=list,write=clean',
+      )
+      return code === 1
+    },
+    expect: true,
+    info: 'run -w --error is an alias for --error-on-change',
+  },
+  {
+    fn: async () => {
+      const { code } = await runCli(['node', 'bin.js', 'f', '-w', '-E'], 'check=list,write=clean')
+      return code === 1
+    },
+    expect: true,
+    info: 'run -w -E is an alias for --error-on-change',
+  },
+  {
+    fn: async () => {
+      const { code } = await runCli(
+        ['node', 'bin.js', 'f', '-w', '--error-on-change'],
+        'check=clean',
+      )
+      return code === 0
+    },
+    expect: true,
+    info: 'run -w --error-on-change exits 0 when nothing changed',
+  },
+  {
+    fn: async () => {
+      const { code } = await runCli(
+        ['node', 'bin.js', 'f', '-w', '--error-on-change'],
+        'check=list,write=error',
+      )
+      return code === 2
+    },
+    expect: true,
+    info: 'run -w --error-on-change keeps the parse error exit code 2',
+  },
+  {
+    fn: async () => {
       const { code } = await runCli(['node', 'bin.js', 'f', '-w'], 'check=clean')
       return code === 0
     },
